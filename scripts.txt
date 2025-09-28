@@ -1,0 +1,5 @@
+sudo ./anonymize.sh
+
+chmod +x anonymize.sh
+
+proxychains sudo python3 main.py

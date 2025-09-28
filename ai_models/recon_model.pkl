@@ -1,0 +1,27 @@
+import pandas as pd
+from sklearn.feature_extraction import DictVectorizer
+from sklearn.ensemble import RandomForestClassifier
+import pickle
+
+# Sample labeled training data (replace with actual scanned device data)
+data = [
+    {"mac_vendor": "TP-Link", "ports": 2, "os": "Linux", "type": "Router"},
+    {"mac_vendor": "Apple", "ports": 1, "os": "macOS", "type": "Laptop"},
+    {"mac_vendor": "Dell", "ports": 5, "os": "Windows", "type": "Desktop"},
+    {"mac_vendor": "Xiaomi", "ports": 3, "os": "Android", "type": "Phone"},
+]
+
+df = pd.DataFrame(data)
+X_dict = df[["mac_vendor", "ports", "os"]].to_dict(orient="records")
+y = df["type"]
+
+vectorizer = DictVectorizer(sparse=False)
+X = vectorizer.fit_transform(X_dict)
+
+model = RandomForestClassifier()
+model.fit(X, y)
+
+with open("recon_model.pkl", "wb") as f:
+    pickle.dump((model, vectorizer), f)
+
+print("Recon model trained and saved successfully.")
